@@ -3,8 +3,6 @@
 > 做一套一看就不像 AI 生成、不像模板的 PPT。
 > Make presentation slides that do not look AI generated or templated.
 
-> 首先为 Muse 和 ChatGPT 专门设计，其次才是其他 Agent。
-> Designed first for Muse and ChatGPT, then for other agents.
 
 [English version below](#english)
 
@@ -28,17 +26,17 @@
 
 ### 怎么用
 
-**1. 作为 Muse Skill（首选）**
+**1. 作为 Muse Skill**
 
 这是为 Muse 优先设计的用法。元数据在 `skill.yaml` 里，方法全文在 [SKILL.md](./SKILL.md)，`SKILL.md` 本身不带 frontmatter。
 
 把这个文件夹放到 `~/workspace/custom-skills/anti-homogeneous-ppt/`，在 Muse 里就能调用。让 Muse 做 PPT、改 PPT、审 PPT 时，它会按这 5 条规则先定系统、再逐页设计、最后逐页自查。
 
-**2. 作为 ChatGPT Skill（其次）**
+**2. 作为 ChatGPT Skill**
 
 这也是为 ChatGPT 专门设计的用法。ChatGPT 的 Skill 同样用 Agent Skills 格式，核心就是同一个 `SKILL.md`。
 
-在 ChatGPT 里新开一个对话，说“Build me a skill”，上传这个仓库的 `SKILL.md`，检查它生成的草稿，点 Install 安装到你的工作区，之后用 `@anti-homogeneous-ppt` 点名调用它，或者让 ChatGPT 在相关任务里自动选用。
+在 ChatGPT 里新开一个对话，说“Build me a skill”，上传这个仓库的 `SKILL.md`，检查它生成的草稿，点 Install 安装到你的工作区，之后用 `$anti-homogeneous-ppt` 点名调用它，或者让 ChatGPT 在相关任务里自动选用。
 
 走 API 或 zip 包安装时，ChatGPT 靠 `SKILL.md` 顶部的 frontmatter 识别 Skill，要在你的那份顶部加上：
 
@@ -68,10 +66,6 @@ description: Make presentation slides that do not look AI generated or templated
 - `examples/prompt.md` — 可直接复制粘贴的中英文提示词
 - `LICENSE` — MIT
 
-### 来源
-
-5 条规则来自一篇广为流传的中文帖子，标题大意是“给大家 5 个非常好用、减少 AI 味的 Prompt”。`examples/prompt.md` 里的中文保留了原文，英文是忠实翻译。
-
 ### 协议
 
 MIT
@@ -96,17 +90,17 @@ It turns five widely shared prompts for reducing AI flavor into a complete metho
 
 ### How to use
 
-**1. As a Muse skill (first)**
+**1. As a Muse skill**
 
 This is the primary design target. The metadata lives in `skill.yaml`, the full method lives in [SKILL.md](./SKILL.md), and `SKILL.md` itself carries no frontmatter.
 
 Copy this folder to `~/workspace/custom-skills/anti-homogeneous-ppt/` and use it in Muse. When Muse designs, revises, or reviews slides, it defines the system first, designs each page on its own, and checks each page at the end, following the five rules.
 
-**2. As a ChatGPT skill (second)**
+**2. As a ChatGPT skill**
 
 This is also a first-class design target. ChatGPT Skills use the same Agent Skills format, and the core is the same `SKILL.md`.
 
-In ChatGPT, start a new chat with "Build me a skill", upload this repository's `SKILL.md`, review the draft ChatGPT generates, select Install to add it to your workspace, then use it by @-mentioning `anti-homogeneous-ppt`, or let ChatGPT pick it automatically on relevant tasks.
+In ChatGPT, start a new chat with "Build me a skill", upload this repository's `SKILL.md`, review the draft ChatGPT generates, select Install to add it to your workspace, then use it by $-mentioning `anti-homogeneous-ppt`, or let ChatGPT pick it automatically on relevant tasks.
 
 When you install it through the API or as a zip bundle, ChatGPT discovers a skill from the name and description in `SKILL.md` frontmatter, so add this block at the top of your copy:
 
@@ -147,10 +141,6 @@ Use the checklist in [SKILL.md](./SKILL.md). Flip through the deck fast. Two pag
 - `skill.yaml` — skill metadata for Muse
 - `examples/prompt.md` — copy-paste prompt in English and Chinese
 - `LICENSE` — MIT
-
-### Source
-
-The five rules come from a widely shared Chinese post titled with five prompts to reduce AI flavor in PPT. The Chinese wording in `examples/prompt.md` preserves the source. The English version is a faithful translation.
 
 ### License
 
