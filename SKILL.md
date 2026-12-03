@@ -1,5 +1,11 @@
 # Anti-Homogeneous PPT
 
+## Designed for
+
+- Designed first for Muse. The metadata lives in `skill.yaml` beside this file, with no frontmatter in this file.
+- Designed second for ChatGPT. ChatGPT Skills use the same Agent Skills format and the same `SKILL.md` playbook. In ChatGPT, start a new chat with "Build me a skill", upload this `SKILL.md`, review the draft, select Install, then use it by @-mentioning it. ChatGPT discovers a skill from the name and description in `SKILL.md` frontmatter, so when you install it through the API or as a zip bundle, add this frontmatter at the top of your copy: name `anti-homogeneous-ppt` and description "Make presentation slides that do not look AI generated or templated. Use it when designing a deck, writing a prompt for an AI slide tool, or reviewing slides that feel homogeneous."
+- Designed third for other agents. Any agent that supports the Agent Skills format can read this `SKILL.md` directly. When it does not, paste the prompt in `examples/prompt.md` instead.
+
 ## When to use this skill
 
 - Use this skill when the user asks for slides, a deck, a PPT, or a prompt that makes slides.

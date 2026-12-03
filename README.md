@@ -3,6 +3,9 @@
 > 做一套一看就不像 AI 生成、不像模板的 PPT。
 > Make presentation slides that do not look AI generated or templated.
 
+> 首先为 Muse 和 ChatGPT 专门设计，其次才是其他 Agent。
+> Designed first for Muse and ChatGPT, then for other agents.
+
 [English version below](#english)
 
 ---
@@ -25,21 +28,42 @@
 
 ### 怎么用
 
-**1. 当 Muse Skill 用**
+**1. 作为 Muse Skill（首选）**
 
-把这个文件夹放到 `~/workspace/custom-skills/anti-homogeneous-ppt/`，在 Muse 里就能调用。完整方法是 [SKILL.md](./SKILL.md)。
+这是为 Muse 优先设计的用法。元数据在 `skill.yaml` 里，方法全文在 [SKILL.md](./SKILL.md)，`SKILL.md` 本身不带 frontmatter。
 
-**2. 当提示词用，贴给任何 AI 做 PPT 的工具**
+把这个文件夹放到 `~/workspace/custom-skills/anti-homogeneous-ppt/`，在 Muse 里就能调用。让 Muse 做 PPT、改 PPT、审 PPT 时，它会按这 5 条规则先定系统、再逐页设计、最后逐页自查。
 
-复制 [examples/prompt.md](./examples/prompt.md)，贴在你的主题、受众和页数前面，中英文都有。
+**2. 作为 ChatGPT Skill（其次）**
 
-**3. 当检查清单用**
+这也是为 ChatGPT 专门设计的用法。ChatGPT 的 Skill 同样用 Agent Skills 格式，核心就是同一个 `SKILL.md`。
+
+在 ChatGPT 里新开一个对话，说“Build me a skill”，上传这个仓库的 `SKILL.md`，检查它生成的草稿，点 Install 安装到你的工作区，之后用 `@anti-homogeneous-ppt` 点名调用它，或者让 ChatGPT 在相关任务里自动选用。
+
+走 API 或 zip 包安装时，ChatGPT 靠 `SKILL.md` 顶部的 frontmatter 识别 Skill，要在你的那份顶部加上：
+
+```yaml
+---
+name: anti-homogeneous-ppt
+description: Make presentation slides that do not look AI generated or templated. Use it when designing a deck, writing a prompt for an AI slide tool, or reviewing slides that feel homogeneous.
+---
+```
+
+注意：仓库里的 `SKILL.md` 为了适配 Muse 没有加这段 frontmatter，内容本身和 ChatGPT 版完全一致，只差这段元数据。
+
+**3. 作为其他 Agent 的 Skill**
+
+其他支持 Agent Skills 格式的 Agent，可以直接读取这个 `SKILL.md`。
+
+不支持 Skill 格式的 Agent，就把 [examples/prompt.md](./examples/prompt.md) 里的提示词贴给它，贴在你的主题、受众和页数前面，中英文都有。
+
+**4. 当检查清单用**
 
 做完快速翻一遍全套：连续两页版式一样就是警报；陌生人 3 秒能看出是模板或 AI 做的，就找到那个破绽、删掉它。完整清单在 [SKILL.md](./SKILL.md)。
 
 ### 文件
 
-- `SKILL.md` — 完整 Skill：5 条规则、工作流、提示词、自查清单、常见翻车点
+- `SKILL.md` — 完整 Skill：适用对象、5 条规则、工作流、提示词、自查清单、常见翻车点
 - `skill.yaml` — Muse 的 Skill 元数据
 - `examples/prompt.md` — 可直接复制粘贴的中英文提示词
 - `LICENSE` — MIT
@@ -72,13 +96,34 @@ It turns five widely shared prompts for reducing AI flavor into a complete metho
 
 ### How to use
 
-**1. As a Muse skill**
+**1. As a Muse skill (first)**
 
-Copy this folder to `~/workspace/custom-skills/anti-homogeneous-ppt/` and use it in Muse. The full method is in [SKILL.md](./SKILL.md).
+This is the primary design target. The metadata lives in `skill.yaml`, the full method lives in [SKILL.md](./SKILL.md), and `SKILL.md` itself carries no frontmatter.
 
-**2. As a prompt for any AI slide tool**
+Copy this folder to `~/workspace/custom-skills/anti-homogeneous-ppt/` and use it in Muse. When Muse designs, revises, or reviews slides, it defines the system first, designs each page on its own, and checks each page at the end, following the five rules.
 
-Copy the prompt in [examples/prompt.md](./examples/prompt.md). Paste it before your topic, audience, and page count. It works in English and in Chinese.
+**2. As a ChatGPT skill (second)**
+
+This is also a first-class design target. ChatGPT Skills use the same Agent Skills format, and the core is the same `SKILL.md`.
+
+In ChatGPT, start a new chat with "Build me a skill", upload this repository's `SKILL.md`, review the draft ChatGPT generates, select Install to add it to your workspace, then use it by @-mentioning `anti-homogeneous-ppt`, or let ChatGPT pick it automatically on relevant tasks.
+
+When you install it through the API or as a zip bundle, ChatGPT discovers a skill from the name and description in `SKILL.md` frontmatter, so add this block at the top of your copy:
+
+```yaml
+---
+name: anti-homogeneous-ppt
+description: Make presentation slides that do not look AI generated or templated. Use it when designing a deck, writing a prompt for an AI slide tool, or reviewing slides that feel homogeneous.
+---
+```
+
+Note: the `SKILL.md` in this repository has no frontmatter, so it fits Muse. The content is identical to the ChatGPT version. Only that metadata block differs.
+
+**3. As a skill for other agents**
+
+Any other agent that supports the Agent Skills format can read this `SKILL.md` directly.
+
+For an agent that does not support skills, paste the prompt in [examples/prompt.md](./examples/prompt.md) before your topic, audience, and page count. It works in English and in Chinese.
 
 English, short version:
 
@@ -92,13 +137,13 @@ Design this deck with an anti-homogeneous, editorial style. Avoid anything that 
 5. Design each page independently from its narrative purpose and information structure. Build a clear visual focus and reading path. Do not repeat the template of top title plus subtitle plus three column cards plus bottom summary. Keep visual rhythm and coherence across the deck.
 ```
 
-**3. As a review checklist**
+**4. As a review checklist**
 
 Use the checklist in [SKILL.md](./SKILL.md). Flip through the deck fast. Two pages in a row with the same layout is a warning sign. If a stranger can tell in three seconds that it came from a template, find the tell and remove it.
 
 ### Files
 
-- `SKILL.md` — the full skill: the five rules, workflow, prompt, checklist, common failures
+- `SKILL.md` — the full skill: designed-for targets, the five rules, workflow, prompt, checklist, common failures
 - `skill.yaml` — skill metadata for Muse
 - `examples/prompt.md` — copy-paste prompt in English and Chinese
 - `LICENSE` — MIT
