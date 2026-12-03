@@ -1,0 +1,5 @@
+name: "anti-homogeneous-ppt"
+title: "Anti-Homogeneous PPT"
+description: "Make presentation slides that do not look AI generated or templated. Use it when designing a deck, writing a prompt for an AI slide tool, or reviewing slides that feel homogeneous."
+category: "Design"
+include_in_prompt: false
