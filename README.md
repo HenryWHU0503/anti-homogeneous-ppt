@@ -14,7 +14,7 @@
 
 这是一个通用、可复用的 Skill，帮你做 PPT，也帮你写给 AI 做 PPT 的提示词。
 
-它把网上流传很广的 5 条“减少 AI 味的 Prompt”整理成一套完整方法：不只是 5 句话，而是先定视觉系统、再逐页设计、最后逐页自查的工作流。任何主题、任何受众、任何做 PPT 的工具都可以用，PowerPoint、Keynote、Google Slides、Gamma、Canva AI 都适用。
+它把减少 AI 味的 Prompt整理成一套完整方法：先定视觉系统、再逐页设计、最后逐页自查的工作流。任何主题、任何受众、任何做 PPT 的工具都可以用，PowerPoint、Keynote、Google Slides、Gamma、Canva AI 都适用。
 
 ### 5 条规则，一句话版
 
@@ -78,7 +78,7 @@ MIT
 
 This is a generic, reusable skill for designing PPT decks and for prompting AI slide tools.
 
-It turns five widely shared prompts for reducing AI flavor into a complete method: not just five lines, but a workflow that defines a visual system first, designs each page on its own, and checks each page at the end. It works for any topic, any audience, and any slide tool, including PowerPoint, Keynote, Google Slides, Gamma, and Canva AI.
+It turns five prompts for reducing AI flavor into a complete method: a workflow that defines a visual system first, designs each page on its own, and checks each page at the end. It works for any topic, any audience, and any slide tool, including PowerPoint, Keynote, Google Slides, Gamma, and Canva AI.
 
 ### The five rules in one line each
 
